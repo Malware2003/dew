@@ -1,51 +1,101 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página</title>
-
+    <title>Calculadora de média acadêmica</title>
+    <link rel="stylesheet" href="../styles.css">
     <script src="./form.js" defer></script>
 </head>
-<body>
-    <h1>Calculadora de média acadêmica</h1>
+<body class="page-form">
+    <header class="header">
+        <nav class="nav" aria-label="Principal">
+            <ul>
+                <li>
+                    <a href="../products.html">Home</a>
+                </li>
+                <li>
+                    <a href="../category_tvs.html">TVs</a>
+                </li>
+                <li>
+                    <a href="../category_acessories.html">Acessórios</a>
+                </li>
+                <li>
+                    <a href="./form.html" aria-current="page">Calculadora de média</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
 
-    <form id="formularioAcademico">
-        <h2>Formulário</h2>
-        <div>
-            <label for="nome">Digite seu nome:</label>
-            <input 
-                type="text" 
-                id="nome" 
-                name="nome" 
-                placeholder="Digite seu nome" 
-                required
-            />
+    <main>
+        <h1>Calculadora de média acadêmica</h1>
 
-        </div>
+        <form id="formularioAcademico" class="academic-form" aria-labelledby="form-heading" novalidate>
+            <h2 id="form-heading">Formulário</h2>
 
-        <div>
-            <label for="notaUm">Digite a primeira nota</label>
-            <input type="number" id="notaUm" name="notaUm" min="0" max="10" step="1" required placeholder="7.5"/>
-        </div>
+            <div class="form-group">
+                <label for="nome">Digite seu nome: <span aria-hidden="true">*</span></label>
+                <input
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    placeholder="Ex.: Maria Silva"
+                    autocomplete="name"
+                    aria-describedby="nome-erro"
+                    required
+                />
+                <span id="nome-erro" class="field-error" hidden></span>
+            </div>
 
+            <div class="form-group">
+                <label for="notaUm">Digite a primeira nota: <span aria-hidden="true">*</span></label>
+                <span id="notaUm-dica" class="field-hint">Informe um valor entre 0 e 10.</span>
+                <input
+                    type="number"
+                    id="notaUm"
+                    name="notaUm"
+                    min="0"
+                    max="10"
+                    step="0.1"
+                    inputmode="decimal"
+                    placeholder="7.5"
+                    aria-describedby="notaUm-dica notaUm-erro"
+                    required
+                />
+                <span id="notaUm-erro" class="field-error" hidden></span>
+            </div>
 
-        <div>
-            <label for="notaDois">Digite a segunda nota</label>
-            <input type="number" id="notaDois" name="notaDois" min="0" max="10" step="1" required placeholder="7.5"/>
-        </div>
+            <div class="form-group">
+                <label for="notaDois">Digite a segunda nota: <span aria-hidden="true">*</span></label>
+                <span id="notaDois-dica" class="field-hint">Informe um valor entre 0 e 10.</span>
+                <input
+                    type="number"
+                    id="notaDois"
+                    name="notaDois"
+                    min="0"
+                    max="10"
+                    step="0.1"
+                    inputmode="decimal"
+                    placeholder="7.5"
+                    aria-describedby="notaDois-dica notaDois-erro"
+                    required
+                />
+                <span id="notaDois-erro" class="field-error" hidden></span>
+            </div>
 
-        <div>
-            <button type="button" id="btnCalcular">Calcalr média</button>
-            <button type="reset" id="btnLimparCampos">Limpar campos</button>
-        </div>
+            <div class="form-actions">
+                <button type="submit" id="btnCalcular">Calcular média</button>
+                <button type="reset" id="btnLimparCampos">Limpar campos</button>
+            </div>
 
+            <div>
+                <p id="resultados" class="form-result" role="status" aria-live="polite">...</p>
+            </div>
+        </form>
+    </main>
 
-        <div>
-            <p id="resultados">...</p>
-        </div>
-
-    </form>
-
+    <footer class="footer">
+        <p>Todos os direitos reservados</p>
+    </footer>
 </body>
 </html>
