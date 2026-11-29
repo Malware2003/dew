@@ -3,6 +3,13 @@ const campoNome = document.querySelector("#nome");
 const campoNotaUm = document.querySelector("#notaUm");
 const campoNotaDois = document.querySelector("#notaDois");
 const resultados = document.querySelector("#resultados");
+const historicoLista = document.querySelector("#historico-lista");
+const historicoVazio = document.querySelector("#historico-vazio");
+const btnLimparHistorico = document.querySelector("#btnLimparHistorico");
+
+const STORAGE_KEY = "dew:historico-medias";
+const MAX_HISTORICO = 5;
+const MEDIA_MINIMA = 6;
 
 const formatadorNota = new Intl.NumberFormat("pt-BR", {
     minimumFractionDigits: 1,
@@ -26,6 +33,42 @@ const camposConfig = [
         validar: validarNota,
     },
 ];
+
+let historico = carregarHistorico();
+
+function carregarHistorico() {
+    try {
+        const salvo = globalThis.localStorage?.getItem(STORAGE_KEY);
+        if (!salvo) return [];
+        const parsed = JSON.parse(salvo);
+        return Array.isArray(parsed) ? parsed.slice(0, MAX_HISTORICO) : [];
+    } catch {
+        return [];
+    }
+}
+
+function salvarHistorico(lista) {
+    try {
+        globalThis.localStorage?.setItem(STORAGE_KEY, JSON.stringify(lista));
+    } catch {
+        // Ignora indisponibilidade de storage (ex.: modo privado restrito)
+    }
+}
+
+function renderizarHistorico() {
+    if (!historicoLista || !historicoVazio || !btnLimparHistorico) return;
+
+    const itens = historico.map((registro) => {
+        const li = document.createElement("li");
+        li.textContent = `${registro.nome} — Média ${formatadorNota.format(registro.media)} (${registro.status})`;
+        return li;
+    });
+
+    historicoLista.replaceChildren(...itens);
+    const temItens = itens.length > 0;
+    historicoVazio.hidden = temItens;
+    btnLimparHistorico.hidden = !temItens;
+}
 
 function validarNome(input) {
     if (input.value.trim() === "") {
@@ -67,7 +110,7 @@ function calcularMedia(valorNotaUm, valorNotaDois) {
 }
 
 function verificarAprovacao(mediaCalculada) {
-    return mediaCalculada >= 6;
+    return mediaCalculada >= MEDIA_MINIMA;
 }
 
 function mensagemAprovacao(aprovado) {
@@ -116,9 +159,17 @@ formulario.addEventListener("submit", (event) => {
     const aprovado = verificarAprovacao(mediaCalculada);
     const status = mensagemAprovacao(aprovado);
 
+    const detalhe = aprovado
+        ? "Parabéns!"
+        : `Faltaram ${formatadorNota.format(MEDIA_MINIMA - mediaCalculada)} ponto(s) para a média ${formatadorNota.format(MEDIA_MINIMA)}.`;
+
     resultados.classList.remove("is-approved", "is-failed");
     resultados.classList.add(aprovado ? "is-approved" : "is-failed");
-    resultados.textContent = `${nome}, sua média foi ${formatadorNota.format(mediaCalculada)} — ${status}.`;
+    resultados.textContent = `${nome}, sua média foi ${formatadorNota.format(mediaCalculada)} — ${status}. ${detalhe}`;
+
+    historico = [{ nome, media: mediaCalculada, status }, ...historico].slice(0, MAX_HISTORICO);
+    salvarHistorico(historico);
+    renderizarHistorico();
 });
 
 formulario.addEventListener("reset", () => {
@@ -126,3 +177,11 @@ formulario.addEventListener("reset", () => {
     resultados.classList.remove("is-approved", "is-failed");
     resultados.textContent = "...";
 });
+
+btnLimparHistorico?.addEventListener("click", () => {
+    historico = [];
+    salvarHistorico(historico);
+    renderizarHistorico();
+});
+
+renderizarHistorico();

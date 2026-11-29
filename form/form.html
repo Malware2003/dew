@@ -92,6 +92,15 @@
                 <p id="resultados" class="form-result" role="status" aria-live="polite">...</p>
             </div>
         </form>
+
+        <section class="form-history" aria-labelledby="history-heading">
+            <div class="form-history-header">
+                <h2 id="history-heading">Histórico recente</h2>
+                <button type="button" id="btnLimparHistorico" hidden>Limpar histórico</button>
+            </div>
+            <p id="historico-vazio" class="history-empty">Nenhum cálculo registrado ainda.</p>
+            <ul id="historico-lista" class="history-list"></ul>
+        </section>
     </main>
 
     <footer class="footer">

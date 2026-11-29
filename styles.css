@@ -161,6 +161,61 @@ p::first-letter {
     margin: 0 auto 1.5rem;
 }
 
+.quick-links {
+    margin-block: 2rem;
+}
+
+.catalog-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    max-width: 900px;
+    margin: 0 auto 1rem;
+    padding: 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background-color: #f9fafb;
+}
+
+.catalog-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1 1 200px;
+}
+
+.catalog-field label {
+    font-weight: 600;
+}
+
+.catalog-field input,
+.catalog-field select {
+    font: inherit;
+    font-size: max(1rem, 1em);
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #767676;
+    border-radius: 4px;
+    background-color: #ffffff;
+}
+
+.catalog-status,
+.catalog-empty {
+    text-align: center;
+    margin: 0 auto 1.25rem;
+}
+
+.catalog-status {
+    color: #374151;
+    font-size: 0.95rem;
+}
+
+.catalog-empty {
+    font-weight: 600;
+    color: #4b5563;
+}
+
 .products-list {
     list-style: none;
     padding: 0;
@@ -183,6 +238,11 @@ p::first-letter {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    view-transition-name: match-element;
+}
+
+.product[hidden] {
+    display: none;
 }
 
 .product img {
@@ -293,6 +353,70 @@ p::first-letter {
     background-color: #fef2f2;
     color: #991b1b;
     border: 1px solid #fca5a5;
+}
+
+.form-history {
+    max-width: 480px;
+    margin: 1.5rem auto 0;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background-color: #f9fafb;
+}
+
+.form-history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-block-end: 0.75rem;
+}
+
+.form-history-header h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    text-align: start;
+}
+
+.form-history button {
+    font: inherit;
+    font-size: 0.9rem;
+    min-height: 44px;
+    padding: 0.4rem 0.85rem;
+    border-radius: 4px;
+    border: 1px solid #767676;
+    background-color: #ffffff;
+    color: #1f2937;
+    cursor: pointer;
+}
+
+.history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.history-list li {
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+}
+
+.history-empty {
+    margin: 0;
+    color: #4b5563;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none;
+    }
 }
 
 @media (prefers-reduced-motion: no-preference) {
